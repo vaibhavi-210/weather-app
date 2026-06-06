@@ -1,0 +1,60 @@
+<div class="container">
+
+  <h1 class="title">🌤 Weather Dashboard</h1>
+
+  <div class="search-box">
+    <input
+      type="text"
+      [(ngModel)]="city"
+      placeholder="Enter city name"
+      class="search-input"
+    />
+
+    <button (click)="loadWeather()" class="search-btn">
+      Search
+    </button>
+  </div>
+
+  <div *ngIf="weather" class="weather-card">
+
+    <h2>{{ weather.name }}</h2>
+
+    <div class="temp">
+      {{ weather.main.temp }}°C
+    </div>
+
+    <div class="desc">
+      {{ weather.weather[0].description }}
+    </div>
+
+    <div class="details">
+
+      <div class="detail-box">
+        <h4>Humidity</h4>
+        <p>{{ weather.main.humidity }}%</p>
+      </div>
+
+      <div class="detail-box">
+        <h4>Wind Speed</h4>
+        <p>{{ weather.wind.speed }} m/s</p>
+      </div>
+
+      <div class="detail-box">
+        <h4>Feels Like</h4>
+        <p>{{ weather.main.feels_like }}°C</p>
+      </div>
+
+      <div class="detail-box">
+        <h4>Pressure</h4>
+        <p>{{ weather.main.pressure }}</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <div *ngIf="error" class="error-box">
+    Unable to load weather data.
+  </div>
+
+</div>
